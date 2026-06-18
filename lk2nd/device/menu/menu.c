@@ -23,7 +23,7 @@ extern void cmd_continue(const char *arg, void *data, unsigned sz);
 
 #define FONT_WIDTH	(5+1)
 #define FONT_HEIGHT	12
-#define MIN_LINE	40
+#define MIN_LINE	60
 
 enum fbcon_colors {
 	WHITE = FBCON_TITLE_MSG,
@@ -200,6 +200,8 @@ void display_fastboot_menu(void)
 
 	fbcon_puts_ln(RED, y, incr, true, "Fastboot mode");
 	y += incr;
+	fbcon_puts_ln(GREEN, y, incr, true, "park.yu build");
+	y += incr;
 
 	/* Skip lines for the menu */
 	y_menu = y;
@@ -218,9 +220,6 @@ void display_fastboot_menu(void)
 	/*
 	 * Draw the device-specific information at the bottom of the screen
 	 */
-
-	scale_factor = max(1, scale_factor - 1);
-	incr = FONT_HEIGHT * scale_factor;
 	y = fb->height - 8 * incr;
 
 	fbcon_puts_ln(WHITE, y, incr, true, "About this device");
